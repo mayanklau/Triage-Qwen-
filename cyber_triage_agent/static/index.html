@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Qwen Cyber Triage</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Qwen Cyber Triage</h1>
+          <p>LangGraph incident review with cyber playbook retrieval</p>
+        </div>
+        <div class="status-strip" aria-label="model status">
+          <span class="dot"></span>
+          <span>Qwen-compatible</span>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <aside class="incident-pane" aria-label="incident input">
+          <div class="pane-head">
+            <h2>Incident</h2>
+            <select id="sampleSelect" aria-label="Sample incident"></select>
+          </div>
+          <label for="incidentJson">Incident JSON</label>
+          <textarea id="incidentJson" spellcheck="false"></textarea>
+          <div class="actions">
+            <button id="runButton" class="primary" type="button">
+              <i data-lucide="radar"></i>
+              <span>Run triage</span>
+            </button>
+            <button id="resetButton" type="button" title="Reload selected sample">
+              <i data-lucide="rotate-ccw"></i>
+            </button>
+          </div>
+          <p id="inputError" class="error" role="alert"></p>
+        </aside>
+
+        <section class="results-pane" aria-label="triage results">
+          <div class="summary-grid">
+            <div class="metric">
+              <span>Disposition</span>
+              <strong id="disposition">Waiting</strong>
+            </div>
+            <div class="metric">
+              <span>Severity</span>
+              <strong id="severity">-</strong>
+            </div>
+            <div class="metric">
+              <span>Category</span>
+              <strong id="category">-</strong>
+            </div>
+            <div class="metric">
+              <span>Confidence</span>
+              <strong id="confidence">-</strong>
+            </div>
+          </div>
+
+          <div class="bands">
+            <section class="band">
+              <div class="band-title">
+                <i data-lucide="shield-alert"></i>
+                <h2>Immediate Actions</h2>
+              </div>
+              <ol id="actionsList"></ol>
+            </section>
+
+            <section class="band">
+              <div class="band-title">
+                <i data-lucide="book-open-check"></i>
+                <h2>Relevant Cyber Data</h2>
+              </div>
+              <div id="knowledgeList" class="knowledge-list"></div>
+            </section>
+          </div>
+
+          <section class="band report-band">
+            <div class="band-title">
+              <i data-lucide="file-text"></i>
+              <h2>Analyst Report</h2>
+            </div>
+            <pre id="report">Run a sample to generate an analyst-ready triage report.</pre>
+          </section>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

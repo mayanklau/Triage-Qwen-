@@ -1,0 +1,29 @@
+[
+  {
+    "id": "demo-ransomware",
+    "title": "EDR alert: mass file rename and shadow copy deletion",
+    "description": "Endpoint LAP-204 triggered detections for vssadmin delete shadows /all /quiet, bcdedit recovery disabled, and hundreds of document files renamed with .locked. A ransom note named RESTORE_FILES.txt appeared in two user directories. User j.singh is logged in and the host has access to a shared finance drive.",
+    "source": "EDR",
+    "asset": "LAP-204",
+    "observables": ["vssadmin delete shadows /all /quiet", "bcdedit /set recoveryenabled no", "RESTORE_FILES.txt", ".locked"],
+    "user": "j.singh"
+  },
+  {
+    "id": "demo-phishing",
+    "title": "Suspicious Microsoft 365 login page reported",
+    "description": "Three employees reported an email asking them to review an encrypted payroll document. The link goes to a lookalike SSO page. One recipient says they entered a password and approved an MFA prompt.",
+    "source": "User report",
+    "asset": "Microsoft 365",
+    "observables": ["lookalike SSO URL", "MFA prompt approved", "payroll document lure"],
+    "user": "multiple"
+  },
+  {
+    "id": "demo-cloud",
+    "title": "New cloud access key used from unusual country",
+    "description": "CloudTrail shows a newly created access key for ci-deploy-prod used from an ASN not seen before. The key listed S3 buckets and changed an IAM policy attached to a backup role.",
+    "source": "Cloud SIEM",
+    "asset": "AWS production account",
+    "observables": ["new access key", "unusual ASN", "iam:PutRolePolicy", "s3:ListBuckets"],
+    "user": "ci-deploy-prod"
+  }
+]

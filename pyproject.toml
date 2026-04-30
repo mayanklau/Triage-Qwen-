@@ -1,0 +1,34 @@
+[project]
+name = "qwen-cyber-triage-agent"
+version = "0.1.0"
+description = "LangGraph cyber incident triage agent with Qwen-compatible LLM support and bundled cyber triage knowledge."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.124.0",
+  "langgraph>=0.2.70",
+  "langchain-openai>=0.2.14",
+  "pydantic>=2.10.0",
+  "python-dotenv>=1.0.1",
+  "rich>=13.9.0",
+  "uvicorn[standard]>=0.38.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+]
+
+[project.scripts]
+cyber-triage = "cyber_triage_agent.cli:main"
+cyber-triage-ui = "cyber_triage_agent.web:main"
+
+[tool.setuptools.packages.find]
+include = ["cyber_triage_agent*"]
+
+[tool.setuptools.package-data]
+cyber_triage_agent = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
