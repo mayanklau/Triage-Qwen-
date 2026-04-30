@@ -88,7 +88,7 @@ async function init() {
   $("runButton").addEventListener("click", runTriage);
   loadSelectedSample();
   await runTriage();
-  if (window.lucide) window.lucide.createIcons();
+  if (window.triageIcons) window.triageIcons.createIcons();
 }
 
 init();
