@@ -41,6 +41,31 @@ Run tests:
 pytest
 ```
 
+## Production Run
+
+The app exposes health and readiness endpoints:
+
+```bash
+curl http://127.0.0.1:8000/api/healthz
+curl http://127.0.0.1:8000/api/readyz
+```
+
+Container run:
+
+```bash
+docker compose up --build
+```
+
+Important runtime variables:
+
+```bash
+APP_ENV=production
+HOST=0.0.0.0
+PORT=8000
+LOG_LEVEL=info
+ALLOWED_ORIGINS=https://your-ui.example.com
+```
+
 ## Use With Qwen 27B
 
 Create `.env` from `.env.example`:
